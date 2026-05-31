@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Evaluasi Website Boss Kopi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #f4f7f6;
+            overflow-x: hidden;
+        }
+
+        /* --- SECTION LOGIN --- */
+        #login-section {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .login-img {
+            width: 100px;
+            margin-bottom: 24px;
+        }
+
+        #login-section h2 {
+            font-size: 22px;
+            font-weight: 800;
+            color: #111;
+            margin-bottom: 8px;
+        }
+
+        #login-section p {
+            font-size: 13px;
+            color: #6b7280;
+            margin-bottom: 32px;
+            line-height: 1.5;
+        }
+
+        .btn-google {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            max-width: 300px;
+            background-color: #fff;
+            border: 1px solid #e5e7eb;
+            padding: 14px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            color: #374151;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+        }
+
+        .btn-google img {
+            width: 20px;
+        }
+
+        .btn-google:active {
+            transform: scale(0.97);
+            background-color: #f9fafb;
+        }
+
+        /* --- SECTION ALREADY SUBMITTED --- */
+        #already-submitted-section {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #fff;
+            display: none; 
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 998;
+            padding: 24px;
+            text-align: center;
+        }
+
+        #already-submitted-section img {
+            width: 100px;
+            margin-bottom: 24px;
+        }
+
+        #already-submitted-section h2 {
+            font-size: 20px;
+            font-weight: 800;
+            color: #10b981;
+            margin-bottom: 12px;
+        }
+
+        #already-submitted-section p {
+            font-size: 14px;
+            color: #4b5563;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        /* --- SECTION EVALUASI --- */
+        #evaluation-section {
+            display: none;
+        }
+
+        .sub-header {
+            background-color: #fff;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+            position: sticky;
+            top: 0;
+            z-index: 30;
+        }
+
+        .back-btn {
+            background: #f4f7f6;
+            border-radius: 50%;
+            padding: 6px;
+            display: flex;
+            cursor: pointer;
+        }
+
+        .back-btn-img {
+            width: 20px;
+            height: 20px;
+            object-fit: contain;
+        }
+
+        .sub-header h1 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #111;
+        }
+
+        .eval-scroll-area {
+            padding: 16px;
+            height: calc(100vh - 60px);
+            overflow-y: auto;
+        }
+
+        .eval-header-img {
+            text-align: center;
+            margin-bottom: 24px;
+            margin-top: 10px;
+        }
+
+        .eval-header-img img {
+            width: 70px;
+            height: 70px;
+            margin-bottom: 12px;
+        }
+
+        .eval-header-img h2 {
+            font-size: 17px;
+            font-weight: 800;
+            color: #111;
+            margin-bottom: 4px;
+        }
+
+        .eval-header-img p {
+            font-size: 11px;
+            color: #6b7280;
+            line-height: 1.4;
+            padding: 0 10px;
+        }
+
+        /* User Profile & Logout */
+        .user-profile-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin-top: 12px;
+            padding: 12px;
+            background: #fef2f2;
+            border-radius: 12px;
+            border: 1px dashed #fca5a5;
+        }
+
+        #user-info-text {
+            font-weight: 600;
+            color: #111;
+            font-size: 12px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .btn-logout-small {
+            background: #fff;
+            border: 1px solid #dc2626;
+            color: #dc2626;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-logout-small:active {
+            background: #fef2f2;
+            transform: scale(0.95);
+        }
+
+        /* Section Divider (Untuk SUS) */
+        .section-divider {
+            margin: 32px 0 16px;
+            padding: 16px;
+            background: #111827;
+            color: #fff;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .section-divider h3 {
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+        .section-divider p {
+            font-size: 12px;
+            color: #9ca3af;
+        }
+
+        /* Card Pertanyaan */
+        .eval-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 20px 16px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            border: 1px solid #e5e7eb;
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .q-number {
+            font-size: 11px;
+            font-weight: 700;
+            color: #dc2626;
+            background: #fef2f2;
+            padding: 4px 8px;
+            border-radius: 6px;
+            position: absolute;
+            top: 16px;
+            right: 16px;
+        }
+
+        .eval-card h3 {
+            font-size: 13px;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 16px;
+            margin-top: 12px;
+            line-height: 1.5;
+            padding-right: 40px;
+        }
+
+        /* Star Rating */
+        .star-rating {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 8px;
+            margin-top: 10px;
+        }
+
+        .star-icon {
+            font-size: 28px;
+            color: #e5e7eb;
+            cursor: pointer;
+            transition: color 0.1s, transform 0.1s;
+        }
+
+        .star-icon.active {
+            color: #facc15;
+        }
+
+        .rating-desc {
+            text-align: center;
+            font-size: 11px;
+            font-weight: 700;
+            color: #9ca3af;
+        }
+
+        /* Radio Group */
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            background: #f9fafb;
+            border: 1px solid #e5e7eb;
+            padding: 10px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .radio-option input[type="radio"] {
+            accent-color: #dc2626;
+            width: 18px;
+            height: 18px;
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+
+        .radio-option span {
+            font-size: 12px;
+            font-weight: 600;
+            color: #4b5563;
+        }
+
+        .radio-option.selected {
+            border-color: #dc2626;
+            background: #fef2f2;
+        }
+
+        .radio-option.selected span {
+            color: #dc2626;
+        }
+
+        /* Textarea */
+        .eval-textarea {
+            width: 100%;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid #d1d5db;
+            font-size: 13px;
+            background-color: #f9fafb;
+            outline: none;
+            resize: none;
+            transition: border-color 0.2s;
+        }
+
+        .eval-textarea:focus {
+            border-color: #dc2626;
+            background-color: #fff;
+        }
+
+        /* Button Main */
+        .btn-action-rounded {
+            width: 100%;
+            background-color: #dc2626;
+            color: #fff;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(220,38,38,0.2);
+            transition: transform 0.1s ease, background-color 0.2s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-action-rounded:active {
+            transform: scale(0.97);
+            background-color: #b91c1c;
+        }
+        
+        .btn-action-rounded:disabled {
+            background-color: #9ca3af;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        /* Copyright Text */
+        .copyright-text {
+            text-align: center;
+            font-size: 11px;
+            color: #9ca3af;
+            margin-top: 24px;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .fa-spinner { animation: spin 1s linear infinite; }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Overlay */
+        .custom-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-card {
+            background: #fff;
+            padding: 32px 24px;
+            border-radius: 20px;
+            text-align: center;
+            width: 85%;
+            max-width: 340px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .success-pop {
+            width: 65px;
+            height: 65px;
+            margin-bottom: 16px;
+        }
+
+        .success-card h3 {
+            font-size: 18px;
+            font-weight: 800;
+            color: #10b981;
+            margin-bottom: 8px;
+        }
+
+        .success-card p {
+            font-size: 12px;
+            color: #6b7280;
+            line-height: 1.5;
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SECTION 1: LAYAR LOGIN GOOGLE -->
+    <div id="login-section">
+        <img src="https://cdn-icons-png.flaticon.com/512/3176/3176366.png" alt="Feedback" class="login-img">
+        <h2>Evaluasi Boss Kopi</h2>
+        <p>Silahkan login terlebih dahulu menggunakan akun Google untuk mulai mengisi form evaluasi.</p>
+        
+        <button id="btn-login-google" class="btn-google">
+            <img src="https://cdn-icons-png.flaticon.com/128/300/300221.png" alt="Google">
+            Login dengan Google
+        </button>
+    </div>
+
+    <!-- SECTION 2: LAYAR SUDAH MENGISI (TERIMA KASIH) -->
+    <div id="already-submitted-section">
+        <img src="https://cdn-icons-png.flaticon.com/128/190/190411.png" alt="Terima Kasih">
+        <h2>Terima Kasih!</h2>
+        <p>Terima kasih atas waktu Anda untuk mengisi form evaluasi kami. Masukan Anda sangat berarti bagi pengembangan sistem Boss Kopi.</p>
+        <button class="btn-action-rounded" onclick="window.location.href='index.html'" style="max-width: 300px;">
+            Kembali ke Website
+        </button>
+        <div style="margin-top: 24px;">
+            <button type="button" class="btn-logout-small" id="btn-logout-already">
+                <i class="fa-solid fa-right-from-bracket"></i> Ganti Akun / Logout
+            </button>
+        </div>
+    </div>
+
+    <!-- SECTION 3: FORM EVALUASI UTAMA -->
+    <div id="evaluation-section">
+        <div class="sub-header">
+            <div class="back-btn" onclick="window.location.href='index.html'">
+                <img src="https://cdn-icons-png.flaticon.com/128/271/271220.png" alt="Back" class="back-btn-img">
+            </div>
+            <h1>Evaluasi Website</h1>
+        </div>
+
+        <div class="eval-scroll-area">
+            <div class="eval-header-img">
+                <img src="https://cdn-icons-png.flaticon.com/512/3176/3176366.png" alt="Feedback">
+                <h2>Bantu Kami Menjadi Lebih Baik!</h2>
+                <p>Silahkan isi 15 pertanyaan evaluasi di bawah ini untuk membantu kami.</p>
+                
+                <div class="user-profile-box">
+                    <p id="user-info-text"></p>
+                    <button type="button" id="btn-logout" class="btn-logout-small">
+                        <i class="fa-solid fa-right-from-bracket"></i> Ganti Akun / Logout
+                    </button>
+                </div>
+            </div>
+
+            <form id="form-evaluasi">
+                
+                <!-- =============== BAGIAN 1: CUSTOM BOSS KOPI =============== -->
+
+                <div class="eval-card" data-question="1">
+                    <span class="q-number">1 / 15</span>
+                    <h3>Bagaimana penilaianmu terhadap tampilan antarmuka (UI/UX) website Boss Kopi?</h3>
+                    <div class="star-rating">
+                        <i class="fa-solid fa-star star-icon" data-value="1"></i>
+                        <i class="fa-solid fa-star star-icon" data-value="2"></i>
+                        <i class="fa-solid fa-star star-icon" data-value="3"></i>
+                        <i class="fa-solid fa-star star-icon" data-value="4"></i>
+                        <i class="fa-solid fa-star star-icon" data-value="5"></i>
+                    </div>
+                    <p class="rating-desc">Belum memberikan nilai</p>
+                </div>
+
+                <div class="eval-card" data-question="2">
+                    <span class="q-number">2 / 15</span>
+                    <h3>Apakah proses pendaftaran dan login ke dalam website terasa mudah?</h3>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="q2" value="Sangat Mudah"><span>Sangat Mudah & Cepat</span></label>
+                        <label class="radio-option"><input type="radio" name="q2" value="Biasa Saja"><span>Biasa Saja / Standar</span></label>
+                        <label class="radio-option"><input type="radio" name="q2" value="Sulit"><span>Sulit / Membingungkan</span></label>
+                    </div>
+                </div>
+
+                <div class="eval-card" data-question="3">
+                    <span class="q-number">3 / 15</span>
+                    <h3>Bagaimana tingkat akurasi fitur penandaan alamat melalui Peta Interaktif?</h3>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="q3" value="Akurat"><span>Sangat Akurat & Tepat</span></label>
+                        <label class="radio-option"><input type="radio" name="q3" value="Kurang Akurat"><span>Kurang Akurat / Sering Geser</span></label>
+                        <label class="radio-option"><input type="radio" name="q3" value="Gagal Memuat"><span>Gagal Dimuat / Error</span></label>
+                    </div>
+                </div>
+
+                <div class="eval-card" data-question="4">
+                    <span class="q-number">4 / 15</span>
+                    <h3>Seberapa membantunya fitur Lacak Lokasi Driver secara real-time pada peta?</h3>
+                    <div class="star-rating">
+                        <i class="fa-solid fa-star star-icon"></i>
+                        <i class="fa-solid fa-star star-icon"></i>
+                        <i class="fa-solid fa-star star-icon"></i>
+                        <i class="fa-solid fa-star star-icon"></i>
+                        <i class="fa-solid fa-star star-icon"></i>
+                    </div>
+                    <p class="rating-desc">Belum memberikan nilai</p>
+                </div>
+
+                <div class="eval-card" data-question="5">
+                    <span class="q-number">5 / 15</span>
+                    <h3>Menurutmu, apakah opsi pembayaran Tunai (Cash) saat ini sudah cukup memadai?</h3>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="q5" value="Sudah Cukup"><span>Ya, Sudah Cukup Memadai</span></label>
+                        <label class="radio-option"><input type="radio" name="q5" value="Butuh QRIS"><span>Tidak, Segera Perlu Tambah QRIS / Transfer</span></label>
+                    </div>
+                </div>
+
+
+                <!-- =============== BAGIAN 2: SYSTEM USABILITY SCALE (SUS) =============== -->
+
+                <div class="section-divider">
+                    <h3>Bagian 2: System Usability Scale (SUS)</h3>
+                    <p>Silahkan pilih tingkat persetujuan Anda untuk 10 pernyataan terkait penggunaan website Boss Kopi di bawah ini.</p>
+                </div>
+
+                <!-- SUS 1 (Q6) -->
+                <div class="eval-card" data-question="6">
+                    <span class="q-number">6 / 15</span>
+                    <h3>Saya berpikir akan menggunakan website Boss Kopi ini lagi secara rutin.</h3>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="q6" value="1 - Sangat Tidak Setuju"><span>Sangat Tidak Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q6" value="2 - Tidak Setuju"><span>Tidak Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q6" value="3 - Netral"><span>Netral</span></label>
+                        <label class="radio-option"><input type="radio" name="q6" value="4 - Setuju"><span>Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q6" value="5 - Sangat Setuju"><span>Sangat Setuju</span></label>
+                    </div>
+                </div>
+
+                <!-- SUS 2 (Q7) -->
+                <div class="eval-card" data-question="7">
+                    <span class="q-number">7 / 15</span>
+                    <h3>Saya merasa website Boss Kopi ini rumit untuk digunakan, padahal bisa dibuat lebih sederhana.</h3>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="q7" value="1 - Sangat Tidak Setuju"><span>Sangat Tidak Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q7" value="2 - Tidak Setuju"><span>Tidak Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q7" value="3 - Netral"><span>Netral</span></label>
+                        <label class="radio-option"><input type="radio" name="q7" value="4 - Setuju"><span>Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q7" value="5 - Sangat Setuju"><span>Sangat Setuju</span></label>
+                    </div>
+                </div>
+
+                <!-- SUS 3 (Q8) -->
+                <div class="eval-card" data-question="8">
+                    <span class="q-number">8 / 15</span>
+                    <h3>Saya merasa website Boss Kopi ini sangat mudah digunakan.</h3>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="q8" value="1 - Sangat Tidak Setuju"><span>Sangat Tidak Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q8" value="2 - Tidak Setuju"><span>Tidak Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q8" value="3 - Netral"><span>Netral</span></label>
+                        <label class="radio-option"><input type="radio" name="q8" value="4 - Setuju"><span>Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q8" value="5 - Sangat Setuju"><span>Sangat Setuju</span></label>
+                    </div>
+                </div>
+
+                <!-- SUS 4 (Q9) -->
+                <div class="eval-card" data-question="9">
+                    <span class="q-number">9 / 15</span>
+                    <h3>Saya rasa saya membutuhkan bantuan dari orang lain atau teknisi untuk dapat menggunakan website Boss Kopi ini.</h3>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="q9" value="1 - Sangat Tidak Setuju"><span>Sangat Tidak Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q9" value="2 - Tidak Setuju"><span>Tidak Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q9" value="3 - Netral"><span>Netral</span></label>
+                        <label class="radio-option"><input type="radio" name="q9" value="4 - Setuju"><span>Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q9" value="5 - Sangat Setuju"><span>Sangat Setuju</span></label>
+                    </div>
+                </div>
+
+                <!-- SUS 5 (Q10) -->
+                <div class="eval-card" data-question="10">
+                    <span class="q-number">10 / 15</span>
+                    <h3>Saya menemukan bahwa berbagai fungsi dalam website Boss Kopi ini terintegrasi dengan baik.</h3>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="q10" value="1 - Sangat Tidak Setuju"><span>Sangat Tidak Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q10" value="2 - Tidak Setuju"><span>Tidak Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q10" value="3 - Netral"><span>Netral</span></label>
+                        <label class="radio-option"><input type="radio" name="q10" value="4 - Setuju"><span>Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q10" value="5 - Sangat Setuju"><span>Sangat Setuju</span></label>
+                    </div>
+                </div>
+
+                <!-- SUS 6 (Q11) -->
+                <div class="eval-card" data-question="11">
+                    <span class="q-number">11 / 15</span>
+                    <h3>Saya rasa banyak hal yang tidak konsisten pada website Boss Kopi ini.</h3>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="q11" value="1 - Sangat Tidak Setuju"><span>Sangat Tidak Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q11" value="2 - Tidak Setuju"><span>Tidak Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q11" value="3 - Netral"><span>Netral</span></label>
+                        <label class="radio-option"><input type="radio" name="q11" value="4 - Setuju"><span>Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q11" value="5 - Sangat Setuju"><span>Sangat Setuju</span></label>
+                    </div>
+                </div>
+
+                <!-- SUS 7 (Q12) -->
+                <div class="eval-card" data-question="12">
+                    <span class="q-number">12 / 15</span>
+                    <h3>Saya membayangkan sebagian besar orang akan dapat mempelajari website Boss Kopi ini dengan cepat.</h3>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="q12" value="1 - Sangat Tidak Setuju"><span>Sangat Tidak Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q12" value="2 - Tidak Setuju"><span>Tidak Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q12" value="3 - Netral"><span>Netral</span></label>
+                        <label class="radio-option"><input type="radio" name="q12" value="4 - Setuju"><span>Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q12" value="5 - Sangat Setuju"><span>Sangat Setuju</span></label>
+                    </div>
+                </div>
+
+                <!-- SUS 8 (Q13) -->
+                <div class="eval-card" data-question="13">
+                    <span class="q-number">13 / 15</span>
+                    <h3>Saya merasa website Boss Kopi ini sangat membingungkan saat digunakan.</h3>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="q13" value="1 - Sangat Tidak Setuju"><span>Sangat Tidak Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q13" value="2 - Tidak Setuju"><span>Tidak Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q13" value="3 - Netral"><span>Netral</span></label>
+                        <label class="radio-option"><input type="radio" name="q13" value="4 - Setuju"><span>Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q13" value="5 - Sangat Setuju"><span>Sangat Setuju</span></label>
+                    </div>
+                </div>
+
+                <!-- SUS 9 (Q14) -->
+                <div class="eval-card" data-question="14">
+                    <span class="q-number">14 / 15</span>
+                    <h3>Saya merasa sangat percaya diri saat menggunakan website Boss Kopi ini.</h3>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="q14" value="1 - Sangat Tidak Setuju"><span>Sangat Tidak Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q14" value="2 - Tidak Setuju"><span>Tidak Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q14" value="3 - Netral"><span>Netral</span></label>
+                        <label class="radio-option"><input type="radio" name="q14" value="4 - Setuju"><span>Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q14" value="5 - Sangat Setuju"><span>Sangat Setuju</span></label>
+                    </div>
+                </div>
+
+                <!-- SUS 10 (Q15) -->
+                <div class="eval-card" data-question="15">
+                    <span class="q-number">15 / 15</span>
+                    <h3>Saya perlu mempelajari banyak hal terlebih dahulu sebelum saya dapat menggunakan website Boss Kopi ini.</h3>
+                    <div class="radio-group">
+                        <label class="radio-option"><input type="radio" name="q15" value="1 - Sangat Tidak Setuju"><span>Sangat Tidak Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q15" value="2 - Tidak Setuju"><span>Tidak Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q15" value="3 - Netral"><span>Netral</span></label>
+                        <label class="radio-option"><input type="radio" name="q15" value="4 - Setuju"><span>Setuju</span></label>
+                        <label class="radio-option"><input type="radio" name="q15" value="5 - Sangat Setuju"><span>Sangat Setuju</span></label>
+                    </div>
+                </div>
+
+                <!-- Kolom Saran Ekstra -->
+                <div class="eval-card" style="margin-top: 24px;">
+                    <h3>Tuliskan kritik & saran tambahan untuk Boss Kopi (Opsional)</h3>
+                    <textarea id="eval-feedback" class="eval-textarea" rows="4" placeholder="Ketik masukan berhargamu di sini..."></textarea>
+                </div>
+
+                <button type="button" class="btn-action-rounded" id="btn-submit-eval">Kirim Evaluasi Sistem</button>
+            </form>
+            
+            <!-- Teks Copyright -->
+            <div class="copyright-text">
+                copyright form by @Mahasiswa Sistem Informasi MSI univ Batam
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- SECTION 4: OVERLAY SUKSES -->
+    <div id="success-overlay" class="custom-overlay" style="display: none;">
+        <div class="success-card">
+            <img src="https://cdn-icons-png.flaticon.com/128/5610/5610944.png" alt="Success" class="success-pop">
+            <h3>Evaluasi Terkirim!</h3>
+            <p>Data kuisioner berhasil disimpan di sistem. Terima kasih!</p>
+            <button class="btn-action-rounded" id="btn-close-success" style="margin-top: 16px;">Tutup & Selesai</button>
+        </div>
+    </div>
+
+    <!-- SCRIPT UTAMA (UI & FIREBASE REALTIME) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+        import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-analytics.js";
+        import { getAuth, signInWithPopup, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+        import { getDatabase, ref, push, serverTimestamp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-database.js";
+
+        // Konfigurasi Firebase Anda
+        const firebaseConfig = {
+            apiKey: "AIzaSyB_ZlxsPnb4RbtBUqEO9XeAjTORk0kJXI4",
+            authDomain: "evaluasi-bosskopi.firebaseapp.com",
+            databaseURL: "https://evaluasi-bosskopi-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "evaluasi-bosskopi",
+            storageBucket: "evaluasi-bosskopi.firebasestorage.app",
+            messagingSenderId: "837996893745",
+            appId: "1:837996893745:web:6b487b12ad3c5efc2ae710",
+            measurementId: "G-H2FGL22L5K"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const analytics = getAnalytics(app);
+        const auth = getAuth(app);
+        const database = getDatabase(app);
+        const provider = new GoogleAuthProvider();
+
+        let currentUserData = null;
+
+        const loginSection = document.getElementById('login-section');
+        const evalSection = document.getElementById('evaluation-section');
+        const alreadySubmittedSection = document.getElementById('already-submitted-section');
+        
+        const btnLoginGoogle = document.getElementById('btn-login-google');
+        const btnLogout = document.getElementById('btn-logout');
+        const btnLogoutAlready = document.getElementById('btn-logout-already');
+        const userInfoText = document.getElementById('user-info-text');
+
+        function checkSubmissionState(user) {
+            const hasSubmitted = localStorage.getItem('eval_submitted_' + user.uid);
+            
+            if (hasSubmitted === 'true') {
+                loginSection.style.display = 'none';
+                evalSection.style.display = 'none';
+                alreadySubmittedSection.style.display = 'flex';
+            } else {
+                loginSection.style.display = 'none';
+                evalSection.style.display = 'block';
+                alreadySubmittedSection.style.display = 'none';
+                userInfoText.innerText = `Sesi Aktif: ${user.email}`;
+            }
+        }
+
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                currentUserData = user;
+                checkSubmissionState(user);
+            } else {
+                currentUserData = null;
+                loginSection.style.display = 'flex';
+                evalSection.style.display = 'none';
+                alreadySubmittedSection.style.display = 'none';
+            }
+        });
+
+        btnLoginGoogle.addEventListener('click', () => {
+            btnLoginGoogle.innerHTML = '<i class="fa-solid fa-spinner"></i> Memproses...';
+            signInWithPopup(auth, provider).catch((error) => {
+                alert("Gagal login: " + error.message);
+                btnLoginGoogle.innerHTML = '<img src="https://cdn-icons-png.flaticon.com/128/300/300221.png" alt="Google"> Login dengan Google';
+            });
+        });
+
+        const doLogout = () => {
+            signOut(auth).then(() => {
+                document.getElementById('form-evaluasi').reset();
+                document.querySelectorAll('.star-icon').forEach(s => s.classList.remove('active'));
+                document.querySelectorAll('.radio-option').forEach(r => r.classList.remove('selected'));
+                document.querySelectorAll('.rating-desc').forEach(d => { 
+                    d.innerText = "Belum memberikan nilai"; 
+                    d.style.color = "#9ca3af"; 
+                });
+                document.querySelectorAll('.eval-card').forEach(c => c.dataset.value = "");
+                
+                btnLoginGoogle.innerHTML = '<img src="https://cdn-icons-png.flaticon.com/128/300/300221.png" alt="Google"> Login dengan Google';
+            }).catch((error) => {
+                alert("Gagal logout: " + error.message);
+            });
+        };
+
+        btnLogout.addEventListener('click', doLogout);
+        btnLogoutAlready.addEventListener('click', doLogout);
+
+        // --- INTERAKSI FORM (Star & Radio) ---
+        const ratingCards = document.querySelectorAll('.eval-card');
+        const starDescriptions = ["Sangat Buruk", "Buruk", "Cukup Baik", "Puas", "Sangat Puas!"];
+
+        ratingCards.forEach(card => {
+            const stars = card.querySelectorAll('.star-icon');
+            const descText = card.querySelector('.rating-desc');
+            
+            if (stars.length > 0) {
+                let selectedRating = 0;
+                card.dataset.value = ""; 
+
+                stars.forEach((star, index) => {
+                    star.addEventListener('click', () => {
+                        selectedRating = index + 1;
+                        card.dataset.value = selectedRating; 
+
+                        stars.forEach(s => s.classList.remove('active'));
+                        for (let i = 0; i < selectedRating; i++) {
+                            stars[i].classList.add('active');
+                        }
+
+                        if (descText) {
+                            descText.innerText = starDescriptions[index];
+                            descText.style.color = '#facc15';
+                        }
+                    });
+                });
+            }
+        });
+
+        const radioOptions = document.querySelectorAll('.radio-option');
+        radioOptions.forEach(option => {
+            const radioInput = option.querySelector('input[type="radio"]');
+            option.addEventListener('click', (e) => {
+                if (e.target !== radioInput) radioInput.checked = true;
+                const parentCard = option.closest('.eval-card');
+                parentCard.querySelectorAll('.radio-option').forEach(opt => opt.classList.remove('selected'));
+                option.classList.add('selected');
+            });
+        });
+
+        // --- SUBMIT & VALIDASI (15 Pertanyaan) ---
+        const btnSubmit = document.getElementById('btn-submit-eval');
+        const successOverlay = document.getElementById('success-overlay');
+        const btnCloseSuccess = document.getElementById('btn-close-success');
+
+        btnSubmit.addEventListener('click', async () => {
+            if (!currentUserData) {
+                alert("Sesi login berakhir. Silahkan login ulang.");
+                return;
+            }
+
+            let allAnswered = true;
+            let missingQuestions = [];
+            const resultAnswers = {};
+
+            // Urutan Key Database (Dibuat otomatis berurutan agar rapi dibaca Admin)
+            const dbKeyNames = [
+                "",
+                "01_Tampilan_UI_UX", 
+                "02_Kemudahan_Login", 
+                "03_Akurasi_Peta", 
+                "04_Lacak_Driver", 
+                "05_Opsi_Pembayaran", 
+                "06_SUS_1_Gunakan_Rutin", 
+                "07_SUS_2_Terlalu_Rumit", 
+                "08_SUS_3_Mudah_Digunakan", 
+                "09_SUS_4_Butuh_Bantuan", 
+                "10_SUS_5_Fungsi_Terintegrasi", 
+                "11_SUS_6_Tidak_Konsisten", 
+                "12_SUS_7_Cepat_Dipelajari", 
+                "13_SUS_8_Membingungkan", 
+                "14_SUS_9_Percaya_Diri", 
+                "15_SUS_10_Harus_Belajar_Banyak"
+            ];
+
+            // Loop 15 Pertanyaan
+            for (let i = 1; i <= 15; i++) {
+                const card = document.querySelector(`.eval-card[data-question="${i}"]`);
+                
+                // Jika tipe soal Bintang (Star)
+                if (card.querySelector('.star-rating')) {
+                    const starVal = card.dataset.value;
+                    if (!starVal) {
+                        allAnswered = false;
+                        missingQuestions.push(i);
+                    } else {
+                        resultAnswers[dbKeyNames[i]] = starVal + " Bintang";
+                    }
+                } 
+                // Jika tipe soal Radio (Pilihan Ganda/Likert)
+                else if (card.querySelector('.radio-group')) {
+                    const radioChecked = card.querySelector('input[type="radio"]:checked');
+                    if (!radioChecked) {
+                        allAnswered = false;
+                        missingQuestions.push(i);
+                    } else {
+                        resultAnswers[dbKeyNames[i]] = radioChecked.value;
+                    }
+                }
+            }
+
+            const feedbackText = document.getElementById('eval-feedback').value.trim();
+            resultAnswers["16_Kritik_Saran"] = feedbackText || "Tidak ada saran";
+
+            if (!allAnswered) {
+                alert(`Masih ada pertanyaan yang belum diisi (Nomor: ${missingQuestions.join(', ')}). Tolong lengkapi ya!`);
+                const firstMissingCard = document.querySelector(`.eval-card[data-question="${missingQuestions[0]}"]`);
+                if (firstMissingCard) firstMissingCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            btnSubmit.innerHTML = '<i class="fa-solid fa-spinner"></i> Mengirim Data...';
+            btnSubmit.disabled = true;
+
+            try {
+                const payloadData = {
+                    informasi_user: {
+                        uid: currentUserData.uid,
+                        nama: currentUserData.displayName || "Tidak Ada Nama",
+                        email: currentUserData.email
+                    },
+                    waktu_pengiriman: serverTimestamp(),
+                    jawaban: resultAnswers
+                };
+
+                // Push data ke Firebase (Node "evaluations")
+                await push(ref(database, 'evaluations'), payloadData);
+
+                // Tandai LocalStorage agar form tidak bisa dikirim ulang oleh akun ini
+                localStorage.setItem('eval_submitted_' + currentUserData.uid, 'true');
+
+                successOverlay.style.display = 'flex';
+                
+            } catch (error) {
+                console.error("Error Firebase:", error);
+                alert("Terjadi kesalahan saat mengirim data. Cek koneksi internetmu.");
+                btnSubmit.innerHTML = 'Kirim Evaluasi Sistem';
+                btnSubmit.disabled = false;
+            }
+        });
+
+        // Tutup Popup
+        btnCloseSuccess.addEventListener('click', () => {
+            successOverlay.style.display = 'none';
+            checkSubmissionState(currentUserData); 
+        });
+    </script>
+</body>
+</html>
